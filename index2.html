@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PaySee - Turn Screen Time into Earnings! 💰</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lottie Animations -->
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #10B981;
+            --secondary: #8B5CF6;
+            --accent: #F59E0B;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #000000;
+            color: #F1F5F9;
+            overflow-x: hidden;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #10B981, #8B5CF6, #F59E0B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .glow-button {
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            border: 1px solid #10B981;
+            transition: color 0.4s ease-in-out;
+        }
+        
+        .glow-button:before {
+            content: '';
+            position: absolute;
+            z-index: -1;
+            background: #10B981;
+            height: 150px;
+            width: 250px;
+            border-radius: 50%;
+            transition: transform 0.6s ease-in-out;
+            transform: translate3d(-50%, -120px, 0) scale(0.1);
+        }
+        
+        .glow-button:hover {
+            color: #111827;
+        }
+        
+        .glow-button:hover:before {
+            transform: translate3d(-50%, -50px, 0) scale(1.5);
+        }
+        
+        .mobile-mockup {
+            position: relative;
+            width: 300px;
+            height: 600px;
+            background: #1E293B;
+            border-radius: 40px;
+            padding: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .mobile-screen {
+            width: 100%;
+            height: 100%;
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+        }
+        
+        .mobile-notch {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 25px;
+            background: #1E293B;
+            border-radius: 0 0 15px 15px;
+            z-index: 10;
+        }
+        
+        .glowing-card {
+            position: relative;
+            background-color: rgba(255, 255, 255, 0.03);
+            border-radius: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+
+        .glowing-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at var(--x) var(--y), rgba(16, 185, 129, 0.3), transparent 20%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+
+        .glowing-card:hover::before {
+            opacity: 1;
+        }
+        
+        .tab-btn.active {
+            background-color: #10B981;
+            color: #000;
+        }
+
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+        
+        /* Mobile-first responsive design */
+        @media (max-width: 768px) {
+            .mobile-mockup {
+                width: 250px;
+                height: 500px;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #1E293B;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #10B981;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #059669;
+        }
+
+        .paysee-logo {
+            font-family: 'Inter', sans-serif;
+            font-weight: 900;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #10B981, #8B5CF6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body class="bg-black">
+    <!-- Language Toggle -->
+    <div class="fixed top-4 right-4 z-50">
+        <div class="bg-slate-800 rounded-full shadow-lg px-4 py-2 flex items-center space-x-2 border border-slate-700">
+            <button id="lang-en" class="lang-btn font-medium text-emerald-400">EN</button>
+            <span class="text-slate-500">|</span>
+            <button id="lang-sw" class="lang-btn text-slate-400">SW</button>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-emerald-900 to-slate-900 py-16 md:py-24 px-4">
+        <div class="absolute inset-0 bg-black opacity-40"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60vw] h-[60vw] max-w-lg max-h-lg bg-emerald-500/20 rounded-full blur-3xl opacity-30"></div>
+        
+        <div class="container mx-auto max-w-6xl relative z-10">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 fade-in">
+                    <div class="paysee-logo mb-4">PaySee</div>
+                    <h1 class="hero-title text-4xl md:text-6xl font-black mb-4" data-en="Turn Screen Time into <span class='gradient-text'>Earnings</span>! 🚀" data-sw="Geuza Muda wa Skrini Kuwa <span class='gradient-text'>Mapato</span>! 🚀">Turn Screen Time into <span class="gradient-text">Earnings</span>! 🚀</h1>
+                    <p class="text-xl mb-8 text-slate-300" data-en="Earn 4,000-8,000 TZS daily by watching ads, completing tasks, and referring friends. Instant M-Pesa withdrawals! 💸" data-sw="Pata 4,000-8,000 TZS kila siku kwa kutazama matangazo, kukamilisha kazi, na kuwaalika marafiki. Malipo ya M-Pesa mara moja! 💸">Earn 4,000-8,000 TZS daily by watching ads, completing tasks, and referring friends. Instant M-Pesa withdrawals! 💸</p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#ad-vault" class="glow-button inline-block text-lg font-semibold px-8 py-4 rounded-full text-emerald-300 text-center">
+                            <span data-en="Explore Ad Concepts" data-sw="Gundua Mawazo ya Matangazo">Explore Ad Concepts</span>
+                        </a>
+                        <a href="#features" class="border-2 border-emerald-400 text-emerald-300 px-8 py-4 rounded-full font-bold text-lg hover:bg-emerald-400 hover:text-slate-900 transition text-center" data-en="View Features" data-sw="Tazama Vipengele">View Features</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center">
+                    <div class="mobile-mockup">
+                        <div class="mobile-notch"></div>
+                        <div class="mobile-screen bg-gradient-to-br from-emerald-50 to-purple-50 flex flex-col p-4">
+                            <!-- PaySee App Interface -->
+                            <div class="flex-1 bg-white rounded-2xl p-4">
+                                <!-- App Header -->
+                                <div class="flex justify-between items-center mb-6">
+                                    <div class="flex items-center">
+                                        <div class="w-8 h-8 bg-gradient-to-r from-emerald-500 to-purple-500 rounded-lg"></div>
+                                        <span class="ml-2 font-bold text-slate-800">PaySee</span>
+                                    </div>
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-6 h-6 bg-emerald-100 rounded-full flex items-center justify-center">
+                                            <i class="fas fa-coins text-emerald-600 text-xs"></i>
+                                        </div>
+                                        <span class="text-sm font-semibold text-slate-700">5,430 TZS</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Balance Card -->
+                                <div class="bg-gradient-to-r from-emerald-500 to-purple-500 rounded-xl p-4 text-white mb-4">
+                                    <p class="text-sm opacity-90">Current Balance</p>
+                                    <p class="text-2xl font-bold">48,500 TZS</p>
+                                    <div class="flex justify-between mt-2">
+                                        <button class="text-xs bg-white/20 px-3 py-1 rounded-full">Deposit</button>
+                                        <button class="text-xs bg-white/20 px-3 py-1 rounded-full">Withdraw</button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Quick Actions -->
+                                <div class="grid grid-cols-4 gap-2 mb-4">
+                                    <div class="text-center">
+                                        <div class="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center mx-auto mb-1">
+                                            <i class="fas fa-play text-emerald-600"></i>
+                                        </div>
+                                        <span class="text-xs text-slate-600">Watch Ads</span>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-1">
+                                            <i class="fas fa-tasks text-purple-600"></i>
+                                        </div>
+                                        <span class="text-xs text-slate-600">Tasks</span>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mx-auto mb-1">
+                                            <i class="fas fa-users text-blue-600"></i>
+                                        </div>
+                                        <span class="text-xs text-slate-600">Referrals</span>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mx-auto mb-1">
+                                            <i class="fas fa-robot text-orange-600"></i>
+                                        </div>
+                                        <span class="text-xs text-slate-600">Gora AI</span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Active Tasks -->
+                                <div class="bg-slate-50 rounded-xl p-3">
+                                    <p class="text-sm font-semibold text-slate-700 mb-2">Active Tasks</p>
+                                    <div class="space-y-2">
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-xs text-slate-600">Watch 5 Ads</span>
+                                            <span class="text-xs font-semibold text-emerald-600">+500 TZS</span>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-xs text-slate-600">Complete Survey</span>
+                                            <span class="text-xs font-semibold text-emerald-600">+1,200 TZS</span>
+                                        </div>
+                                        <div class="flex justify-between items-center">
+                                            <span class="text-xs text-slate-600">Invite Friend</span>
+                                            <span class="text-xs font-semibold text-emerald-600">+1,000 TZS</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- PaySee Features Section -->
+    <section id="features" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold" data-en="Why PaySee is <span class='gradient-text'>Different</span> 🚀" data-sw="Kwa Nini PaySee ni <span class='gradient-text'>Tofauti</span> 🚀">Why PaySee is <span class="gradient-text">Different</span> 🚀</h2>
+                <p class="text-slate-400 mt-2 max-w-xl mx-auto" data-en="We're not just another earning app. We're building a financial ecosystem for East Africa." data-sw="Sisi sio programu nyingine ya kupata pesa. Tunajenga mfumo wa kifedha kwa Afrika Mashariki.">We're not just another earning app. We're building a financial ecosystem for East Africa.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="glowing-card p-6 text-center fade-in">
+                    <div class="mx-auto w-16 h-16 mb-4 rounded-full flex items-center justify-center bg-gradient-to-br from-emerald-500/20 to-emerald-500/10 border border-emerald-400/30">
+                        <i class="fas fa-bolt text-emerald-300 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white" data-en="Instant Withdrawals" data-sw="Malipo Mara Moja">Instant Withdrawals</h3>
+                    <p class="text-slate-400 mt-2 text-sm" data-en="Get your money in 30 seconds to M-Pesa, just like betting apps" data-sw="Pata pesa zako kwa sekunde 30 kwenye M-Pesa, kama vile aplikesheni za kubeti">Get your money in 30 seconds to M-Pesa, just like betting apps</p>
+                </div>
+                
+                <div class="glowing-card p-6 text-center fade-in">
+                    <div class="mx-auto w-16 h-16 mb-4 rounded-full flex items-center justify-center bg-gradient-to-br from-purple-500/20 to-purple-500/10 border border-purple-400/30">
+                        <i class="fas fa-robot text-purple-300 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white" data-en="Gora AI Assistant" data-sw="Msaidizi wa Gora AI">Gora AI Assistant</h3>
+                    <p class="text-slate-400 mt-2 text-sm" data-en="Say 'Hey Gora' for personalized earning tips and task recommendations" data-sw="Sema 'Hey Gora' kwa ushauri wa kupata pesa na mapendekezo ya kazi">Say 'Hey Gora' for personalized earning tips and task recommendations</p>
+                </div>
+                
+                <div class="glowing-card p-6 text-center fade-in">
+                    <div class="mx-auto w-16 h-16 mb-4 rounded-full flex items-center justify-center bg-gradient-to-br from-blue-500/20 to-blue-500/10 border border-blue-400/30">
+                        <i class="fas fa-globe-africa text-blue-300 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white" data-en="Multi-Country" data-sw="Nchi Nyingi">Multi-Country</h3>
+                    <p class="text-slate-400 mt-2 text-sm" data-en="Launching in Tanzania, South Sudan, and Uganda with local partnerships" data-sw="Inazinduliwa Tanzania, Sudan Kusini, na Uganda kwa ushirikiano wa kienyeji">Launching in Tanzania, South Sudan, and Uganda with local partnerships</p>
+                </div>
+                
+                <div class="glowing-card p-6 text-center fade-in">
+                    <div class="mx-auto w-16 h-16 mb-4 rounded-full flex items-center justify-center bg-gradient-to-br from-orange-500/20 to-orange-500/10 border border-orange-400/30">
+                        <i class="fas fa-shield-alt text-orange-300 text-xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white" data-en="Fraud Protected" data-sw="Imelindwa na Udanganyifu">Fraud Protected</h3>
+                    <p class="text-slate-400 mt-2 text-sm" data-en="SIM binding, AI fraud detection, and secure payments" data-sw="SIM binding, kugundua udanganyifu kwa AI, na malipo salama">SIM binding, AI fraud detection, and secure payments</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Vision Section -->
+    <section id="the-vibe" class="py-20 bg-slate-800/30 backdrop-blur-sm">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold" data-en="The Vision. The Strategy. 💫" data-sw="Dira. Mkakati. 💫">The Vision. The Strategy. 💫</h2>
+                <p class="text-slate-400 mt-2 max-w-xl mx-auto" data-en="We're hitting them right in the feels with stories they can relate to. Real people, real struggles, real solutions." data-sw="Tunawagusa kwenye hisia zao na hadithi wanazoweza kujihusisha nazo. Watu halisi, shida halisi, suluhisho halisi.">We're hitting them right in the feels with stories they can relate to. Real people, real struggles, real solutions.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glowing-card p-8 text-center fade-in">
+                    <div class="mx-auto w-20 h-20 mb-4 rounded-full flex items-center justify-center bg-gradient-to-br from-blue-500/20 to-blue-500/10 border border-blue-400/30">
+                        <i class="fas fa-users text-blue-300 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white" data-en="Real People Stories" data-sw="Hadithi za Watu Halisi">Real People Stories</h3>
+                    <p class="text-slate-400 mt-2" data-en="Focusing on students, bodaboda riders, and everyday hustlers. No fancy influencers needed." data-sw="Tunalenga wanafunzi, waendesha bodaboda, na wajasiriamali wa kila siku. Hakuna haja ya washawishi maarufu.">Focusing on students, bodaboda riders, and everyday hustlers. No fancy influencers needed.</p>
+                </div>
+                
+                <div class="glowing-card p-8 text-center fade-in">
+                    <div class="mx-auto w-20 h-20 mb-4 rounded-full flex items-center justify-center bg-gradient-to-br from-emerald-500/20 to-emerald-500/10 border border-emerald-400/30">
+                        <i class="fas fa-mobile-alt text-emerald-300 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white" data-en="Mobile First, Always" data-sw="Simu Kwanza, Daima">Mobile First, Always</h3>
+                    <p class="text-slate-400 mt-2" data-en="Shooting everything in 9:16 vertical format for maximum impact on TikTok, Reels, and Shorts." data-sw="Kurekodi kila kitu kwa muundo wima wa 9:16 kwa athari kubwa kwenye TikTok, Reels, na Shorts.">Shooting everything in 9:16 vertical format for maximum impact on TikTok, Reels, and Shorts.</p>
+                </div>
+                
+                <div class="glowing-card p-8 text-center fade-in">
+                    <div class="mx-auto w-20 h-20 mb-4 rounded-full flex items-center justify-center bg-gradient-to-br from-red-500/20 to-red-500/10 border border-red-400/30">
+                        <i class="fas fa-heart text-red-500 text-2xl animate-pulse"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white" data-en="Emotional Connection" data-sw="Muunganisho wa Hisia">Emotional Connection</h3>
+                    <p class="text-slate-400 mt-2" data-en="Taking the viewer from pain and regret to hope and triumph in under 30 seconds." data-sw="Kumpeleka mtazamaji kutoka maumivu na majuto hadi matumaini na ushindi chini ya sekunde 30.">Taking the viewer from pain and regret to hope and triumph in under 30 seconds.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Vault Section -->
+    <section id="ad-vault" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold" data-en="The PaySee Ad <span class='gradient-text'>Vault</span> 🎬" data-sw="Kasha la <span class='gradient-text'>Matangazo</span> ya PaySee 🎬">The PaySee Ad <span class="gradient-text">Vault</span> 🎬</h2>
+                <p class="text-slate-400 mt-2" data-en="Click on a concept to see the full script breakdown." data-sw="Bonyeza kwenye dhana kuona muundo kamili wa script.">Click on a concept to see the full script breakdown.</p>
+            </div>
+
+            <!-- Tab Buttons -->
+            <div class="flex flex-wrap justify-center gap-3 md:gap-4 mb-10 fade-in">
+                <button class="tab-btn active font-semibold text-slate-300 px-4 py-2 rounded-full bg-slate-800 border border-slate-700 transition" data-tab-target="#ad1"><span data-lang="en">The Bet</span><span data-lang="sw" class="hidden">Dau</span></button>
+                <button class="tab-btn font-semibold text-slate-300 px-4 py-2 rounded-full bg-slate-800 border border-slate-700 transition" data-tab-target="#ad2"><span data-lang="en">Scrolled Hungry</span><span data-lang="sw" class="hidden">Skroli ya Njaa</span></button>
+                <button class="tab-btn font-semibold text-slate-300 px-4 py-2 rounded-full bg-slate-800 border border-slate-700 transition" data-tab-target="#ad3"><span data-lang="en">Zero to Hero</span><span data-lang="sw" class="hidden">Sifuri hadi Shujaa</span></button>
+                <button class="tab-btn font-semibold text-slate-300 px-4 py-2 rounded-full bg-slate-800 border border-slate-700 transition" data-tab-target="#ad4"><span data-lang="en">Breadwinner</span><span data-lang="sw" class="hidden">Mlishaji</span></button>
+                <button class="tab-btn font-semibold text-slate-300 px-4 py-2 rounded-full bg-slate-800 border border-slate-700 transition" data-tab-target="#ad5"><span data-lang="en">WiFi Boss</span><span data-lang="sw" class="hidden">Bosi wa WiFi</span></button>
+            </div>
+
+            <!-- Tab Content -->
+            <div class="max-w-4xl mx-auto fade-in">
+                <!-- Ad 1 Panel -->
+                <div id="ad1" class="tab-panel active">
+                    <div class="bg-slate-900/50 border border-purple-500/30 rounded-2xl overflow-hidden md:flex card-hover">
+                       <div class="md:w-2/5 p-8 bg-gradient-to-br from-purple-600/30 to-black/10">
+                            <h3 class="text-2xl font-bold text-white" data-en="The Bet That Broke Me" data-sw="Dau Lililonivunja">The Bet That Broke Me</h3>
+                            <p class="mt-2 text-purple-300 font-medium" data-en="Pain ➝ Hope" data-sw="Maumivu ➝ Tumaini">Pain ➝ Hope</p>
+                            <p class="mt-4 text-slate-300 text-sm" data-en="A raw, emotional story about hitting rock bottom and finding a way up with PaySee." data-sw="Hadithi chungu, yenye hisia kuhusu kufika chini kabisa na kupata njia ya kuinuka na PaySee.">A raw, emotional story about hitting rock bottom and finding a way up with PaySee.</p>
+                       </div>
+                       <div class="md:w-3/5 p-8 space-y-4">
+                           <p><strong>1. The Low:</strong> <span data-lang="en">A guy in a dark room. Lost his last 10K betting. Phone balance: 0. The mood is bleak.</span><span data-lang="sw" class="hidden">Mwanaume chumba cha giza. Amepoteza 10K yake ya mwisho kwa kubeti. Salio la simu: 0. Hali ni ya kukatisha tamaa.</span></p>
+                           <p><strong>2. The Spark:</strong> <span data-lang="en">Sees his friends vibing outside. "How are you guys always so chill?" One friend smiles, "Bro... PaySee."</span><span data-lang="sw" class="hidden">Anawaona marafiki zake wakifurahi nje. "Vipi mko poa kila wakati?" Rafiki mmoja anatabasamu, "Bro... PaySee."</span></p>
+                           <p><strong>3. The Rise:</strong> <span data-lang="en">Quick montage: signing up, watching ads, cashing out. He buys a new outfit, eats a good meal. A genuine smile.</span><span data-lang="sw" class="hidden">Mfululizo wa haraka: anajisajili, anaangalia matangazo, anatoa pesa. Ananunua nguo mpya, anakula chakula kizuri. Tabasamu la kweli.</span></p>
+                           <p class="pt-2 font-bold text-center gradient-text" data-en="TAGLINE: Watch. Earn. Win life." data-sw="TAGLINE: Tazama. Pata. Shinda maisha.">TAGLINE: Watch. Earn. Win life.</p>
+                       </div>
+                    </div>
+                </div>
+                
+                <!-- Ad 2 Panel -->
+                <div id="ad2" class="tab-panel">
+                    <div class="bg-slate-900/50 border border-rose-500/30 rounded-2xl overflow-hidden md:flex card-hover">
+                       <div class="md:w-2/5 p-8 bg-gradient-to-br from-rose-600/30 to-black/10">
+                            <h3 class="text-2xl font-bold text-white" data-en="Scrolled All Day... Slept Hungry" data-sw="Niliscroll Mchana Kutwa... Nikalala Njaa">Scrolled All Day... Slept Hungry</h3>
+                            <p class="mt-2 text-rose-300 font-medium" data-en="Regret ➝ Transformation" data-sw="Majuto ➝ Mabadiliko">Regret ➝ Transformation</p>
+                            <p class="mt-4 text-slate-300 text-sm" data-en="This one is for everyone who wastes hours on social media. A super relatable 'what if?' story." data-sw="Hii ni kwa kila mtu anayepoteza masaa kwenye mitandao ya kijamii. Hadithi inayoeleweka sana ya 'vipi kama?'.">This one is for everyone who wastes hours on social media. A super relatable 'what if?' story.</p>
+                       </div>
+                       <div class="md:w-3/5 p-8 space-y-4">
+                           <p><strong>1. The Waste:</strong> <span data-lang="en">Girl scrolling endlessly on a TikTok clone. Day turns to night. Stomach growls. She has no food. Tears.</span><span data-lang="sw" class="hidden">Binti anascroll bila kikomo kwenye app kama TikTok. Mchana unageuka usiku. Tumbo linanguruma. Hana chakula. Machozi.</span></p>
+                           <p><strong>2. The Discovery:</strong> <span data-lang="en">Sees an IG story: 'Thank you PaySee!' with a screenshot of a payout. She DMs them, 'What's PaySee fr?'</span><span data-lang="sw" class="hidden">Anaona story ya IG: 'Asante PaySee!' na picha ya malipo. Anawatumia DM, 'PaySee ni nini hasa?'</span></p>
+                           <p><strong>3. The Glow Up:</strong> <span data-lang="en">Three weeks later. She's watching ads, but this time she's laughing for real. Wallet balance: 150K+.</span><span data-lang="sw" class="hidden">Wiki tatu baadaye. Anaangalia matangazo, lakini sasa anacheka kweli. Salio la pochi: 150K+.</span></p>
+                           <p class="pt-2 font-bold text-center gradient-text" data-en="TAGLINE: Reels don't pay you. PaySee does." data-sw="TAGLINE: Reels hazikulipi. PaySee inakulipa.">TAGLINE: Reels don't pay you. PaySee does.</p>
+                       </div>
+                    </div>
+                </div>
+                
+                <!-- Ad 3 Panel -->
+                <div id="ad3" class="tab-panel">
+                     <div class="bg-slate-900/50 border border-amber-500/30 rounded-2xl overflow-hidden md:flex card-hover">
+                       <div class="md:w-2/5 p-8 bg-gradient-to-br from-amber-600/30 to-black/10">
+                            <h3 class="text-2xl font-bold text-white" data-en="From Zero to Hero" data-sw="Kutoka Sifuri Kuwa Shujaa">From Zero to Hero</h3>
+                            <p class="mt-2 text-amber-300 font-medium" data-en="Testimonial Power" data-sw="Nguvu ya Ushuhuda">Testimonial Power</p>
+                            <p class="mt-4 text-slate-300 text-sm" data-en="Rapid-fire, authentic testimonials from different walks of life. Builds trust and shows versatility." data-sw="Shuhuda za haraka, za kweli kutoka kwa watu wa aina mbalimbali. Inajenga uaminifu na inaonyesha matumizi mapana.">Rapid-fire, authentic testimonials from different walks of life. Builds trust and shows versatility.</p>
+                       </div>
+                       <div class="md:w-3/5 p-8 space-y-4">
+                           <p><strong>Bodaboda Rider:</strong> <span data-lang="en">"I used to hustle rain or shine. Now, PaySee is my side hustle that pays like a main hustle."</span><span data-lang="sw" class="hidden">"Nilikuwa napiga kazi jua na mvua. Sasa, PaySee ni biashara yangu ya pembeni inayolipa kama kazi kuu."</span></p>
+                           <p><strong>Student:</strong> <span data-lang="en">"My parents couldn't pay my fees. I earned it myself... just by watching ads on my phone."</span><span data-lang="sw" class="hidden">"Wazazi wangu walishindwa kulipa ada. Niliitafuta mwenyewe... kwa kuangalia matangazo kwenye simu yangu."</span></p>
+                           <p><strong>Young Guy:</strong> <span data-lang="en">"I used to beg for data bundles. Now, I'm the one sending them to my friends."</span><span data-lang="sw" class="hidden">"Nilikuwa naomba bando. Sasa, mimi ndiye nawatumania marafiki zangu."</span></p>
+                           <p class="pt-2 font-bold text-center gradient-text" data-en="TAGLINE: PaySee saved my story." data-sw="TAGLINE: PaySee imeokoa hadithi yangu.">TAGLINE: PaySee saved my story.</p>
+                       </div>
+                    </div>
+                </div>
+                
+                <!-- Ad 4 Panel -->
+                 <div id="ad4" class="tab-panel">
+                    <div class="bg-slate-900/50 border border-green-500/30 rounded-2xl overflow-hidden md:flex card-hover">
+                       <div class="md:w-2/5 p-8 bg-gradient-to-br from-green-600/30 to-black/10">
+                            <h3 class="text-2xl font-bold text-white" data-en="From Beggar to Breadwinner" data-sw="Kutoka Ombaomba Kuwa Mlishaji">From Beggar to Breadwinner</h3>
+                            <p class="mt-2 text-green-300 font-medium" data-en="A Hand Up, Not a Handout" data-sw="Msaada, Sio Sadaka">A Hand Up, Not a Handout</p>
+                            <p class="mt-4 text-slate-300 text-sm" data-en="A deeply moving story about dignity and empowerment. Shows PaySee as a tool for real change." data-sw="Hadithi ya kugusa moyo kuhusu heshima na uwezeshaji. Inaonyesha PaySee kama chombo cha mabadiliko halisi.">A deeply moving story about dignity and empowerment. Shows PaySee as a tool for real change.</p>
+                       </div>
+                       <div class="md:w-3/5 p-8 space-y-4">
+                           <p><strong>1. The Ask:</strong> <span data-lang="en">A guy holds a sign: "Naomba msaada wa chakula". A kind stranger approaches.</span><span data-lang="sw" class="hidden">Mwanaume ameshika bango: "Naomba msaada wa chakula". Mtu mkarimu anakuja.</span></p>
+                           <p><strong>2. The Offer:</strong> <span data-lang="en">"You have a phone?" "Yes, but no data." "Come with me. I have WiFi. I want to help you."</span><span data-lang="sw" class="hidden">"Una simu?" "Ndio, lakini sina bando." "Njoo. Nina WiFi. Nataka nikusaidie."</span></p>
+                           <p><strong>3. The Result:</strong> <span data-lang="en">That night, the guy earns his first 5K. He's not a beggar anymore. He's earning his own way.</span><span data-lang="sw" class="hidden">Usiku huo, anapata 5K yake ya kwanza. Yeye si ombaomba tena. Anajitafutia riziki yake.</span></p>
+                           <p class="pt-2 font-bold text-center gradient-text" data-en="TAGLINE: Change your life with the phone in your pocket." data-sw="TAGLINE: Badilisha maisha yako na simu uliyonayo mfukoni.">TAGLINE: Change your life with the phone in your pocket.</p>
+                       </div>
+                    </div>
+                </div>
+                
+                <!-- Ad 5 Panel -->
+                 <div id="ad5" class="tab-panel">
+                    <div class="bg-slate-900/50 border border-cyan-500/30 rounded-2xl overflow-hidden md:flex card-hover">
+                       <div class="md:w-2/5 p-8 bg-gradient-to-br from-cyan-600/30 to-black/10">
+                            <h3 class="text-2xl font-bold text-white" data-en="The WiFi Boss" data-sw="Bosi wa WiFi">The WiFi Boss</h3>
+                            <p class="mt-2 text-cyan-300 font-medium" data-en="The Community Entrepreneur" data-sw="Mjasiriamali wa Jamii">The Community Entrepreneur</p>
+                            <p class="mt-4 text-slate-300 text-sm" data-en="Shows an innovative use case for PaySee, turning a simple WiFi connection into a business." data-sw="Inaonyesha matumizi ya ubunifu ya PaySee, kubadilisha muunganisho wa WiFi kuwa biashara.">Shows an innovative use case for PaySee, turning a simple WiFi connection into a business.</p>
+                       </div>
+                       <div class="md:w-3/5 p-8 space-y-4">
+                           <p><strong>1. The Setup:</strong> <span data-lang="en">A young guy has a WiFi router. Outside, 10 other youths are gathered, using his connection.</span><span data-lang="sw" class="hidden">Kijana ana router ya WiFi. Nje, vijana wengine 10 wamekusanyika, wakitumia mtandao wake.</span></p>
+                           <p><strong>2. The Hustle:</strong> <span data-lang="en">They're all on PaySee, watching ads and earning. The vibe is productive and happy.</span><span data-lang="sw" class="hidden">Wote wako kwenye PaySee, wanaangalia matangazo na kupata pesa. Hali ni ya uzalishaji na furaha.</span></p>
+                           <p><strong>3. The Payday:</strong> <span data-lang="en">At the end of the day, each youth gives the "WiFi Boss" 500 TSH. He's making passive income while empowering his friends.</span><span data-lang="sw" class="hidden">Mwisho wa siku, kila kijana anampa "Bosi wa WiFi" 500 TSH. Anapata kipato cha ziada huku akiwawezesha marafiki zake.</span></p>
+                           <p class="pt-2 font-bold text-center gradient-text" data-en="TAGLINE: Your WiFi is now your business." data-sw="TAGLINE: WiFi yako sasa ni biashara yako.">TAGLINE: Your WiFi is now your business.</p>
+                       </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Strategy Section -->
+    <section id="strategy" class="py-20 bg-slate-800/30 backdrop-blur-sm">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold" data-en="Multi-Platform Strategy! 📱" data-sw="Mkakati wa Majukwaa Mengi! 📱">Multi-Platform Strategy! 📱</h2>
+                <p class="text-slate-400 max-w-2xl mx-auto" data-en="Optimized content for different social media platforms to maximize reach and engagement!" data-sw="Maudhui yaliyoboreshwa kwa majukwaa tofauti ya mitandao ya kijamii ili kuongeza ufikiaji na ushiriki!">Optimized content for different social media platforms to maximize reach and engagement!</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glowing-card p-8 text-center fade-in">
+                    <div class="w-20 h-20 bg-pink-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-pink-400/30">
+                        <i class="fab fa-tiktok text-pink-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">TikTok/IG Shorts</h3>
+                    <p class="text-slate-400 mb-4" data-en="Under 60 seconds, fast-paced, engaging content" data-sw="Chini ya sekunde 60, maudhui ya haraka, yenye kuvutia">Under 60 seconds, fast-paced, engaging content</p>
+                    <div class="bg-pink-500/20 text-pink-400 px-3 py-1 rounded-full text-sm font-bold inline-block" data-en="High Engagement" data-sw="Ushirikiano wa Juu">High Engagement</div>
+                </div>
+                
+                <div class="glowing-card p-8 text-center fade-in">
+                    <div class="w-20 h-20 bg-blue-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-blue-400/30">
+                        <i class="fab fa-facebook text-blue-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Facebook Ads</h3>
+                    <p class="text-slate-400 mb-4" data-en="Emotional storytelling, longer format" data-sw="Hadithi zenye hisia, muundo mrefu">Emotional storytelling, longer format</p>
+                    <div class="bg-blue-500/20 text-blue-400 px-3 py-1 rounded-full text-sm font-bold inline-block" data-en="Targeted Reach" data-sw="Ufikiaji Uliolengwa">Targeted Reach</div>
+                </div>
+                
+                <div class="glowing-card p-8 text-center fade-in">
+                    <div class="w-20 h-20 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-4 border border-red-400/30">
+                        <i class="fab fa-youtube text-red-400 text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">YouTube Vlogs</h3>
+                    <p class="text-slate-400 mb-4" data-en="Behind the scenes of someone making money on PaySee" data-sw="Nyuma ya pazia ya mtu anayepata pesa kwenye PaySee">Behind the scenes of someone making money on PaySee</p>
+                    <div class="bg-red-500/20 text-red-400 px-3 py-1 rounded-full text-sm font-bold inline-block" data-en="Authentic Content" data-sw="Maudhui ya Kweli">Authentic Content</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Secret Sauce Section -->
+    <section class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold" data-en="The <span class='gradient-text'>Secret Sauce</span> 🌶️" data-sw="Mchuzi wa <span class='gradient-text'>Siri</span> 🌶️">The <span class="gradient-text">Secret Sauce</span> 🌶️</h2>
+                <p class="text-slate-400 mt-2" data-en="How we make every second count." data-sw="Jinsi tunavyofanya kila sekunde iwe na maana.">How we make every second count.</p>
+            </div>
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glowing-card p-8 fade-in">
+                    <h3 class="text-xl font-bold mb-4" data-en="Viral Hooks" data-sw="Vivutio vya Viral">Viral Hooks</h3>
+                    <div class="space-y-4">
+                        <blockquote class="border-l-4 border-emerald-500 pl-4 italic text-slate-300">"Wamekataa kuniajiri? Sawa tu. PaySee ndio kazi yangu!"</blockquote>
+                        <blockquote class="border-l-4 border-emerald-500 pl-4 italic text-slate-300" data-en="I don't ask for help, I ask for the WiFi password!" data-sw="Siombi msaada, naomba password ya WiFi!">I don't ask for help, I ask for the WiFi password!</blockquote>
+                        <blockquote class="border-l-4 border-emerald-500 pl-4 italic text-slate-300" data-en="I live off my WiFi – PaySee pays me more than my old job." data-sw="Naishi kwa WiFi yangu – PaySee inanilipa kuliko kazi yangu ya zamani.">I live off my WiFi – PaySee pays me more than my old job.</blockquote>
+                    </div>
+                </div>
+                <div class="glowing-card p-8 fade-in">
+                    <h3 class="text-xl font-bold mb-4" data-en="Filming Blueprint" data-sw="Mpango wa Kurekodi">Filming Blueprint</h3>
+                    <ul class="space-y-2 text-slate-300">
+                        <li class="flex items-start"><span class="text-emerald-400 mr-2 mt-1">✓</span> <span><strong class="text-white" data-en="Cinematic Music:" data-sw="Muziki wa Sinema:">Cinematic Music:</strong> <span data-en="Sad piano to epic trap beat." data-sw="Piano ya huzuni hadi mdundo wa trap.">Sad piano to epic trap beat.</span></span></li>
+                        <li class="flex items-start"><span class="text-emerald-400 mr-2 mt-1">✓</span> <span><strong class="text-white" data-en="Dual Subtitles:" data-sw="Manukuu ya Lugha Mbili:">Dual Subtitles:</strong> <span data-en="Swahili + English for max reach." data-sw="Kiswahili + Kiingereza kwa ufikiaji mkubwa.">Swahili + English for max reach.</span></span></li>
+                        <li class="flex items-start"><span class="text-emerald-400 mr-2 mt-1">✓</span> <span><strong class="text-white" data-en="Sound Design:" data-sw="Ubunifu wa Sauti:">Sound Design:</strong> <span data-en="'Cha-ching,' heartbeats, stomach growls." data-sw="'Cha-ching,' mapigo ya moyo, milio ya tumbo.">'Cha-ching,' heartbeats, stomach growls.</span></span></li>
+                        <li class="flex items-start"><span class="text-emerald-400 mr-2 mt-1">✓</span> <span><strong class="text-white" data-en="Authentic Casting:" data-sw="Uchaguzi wa Wahusika Halisi:">Authentic Casting:</strong> <span data-en="Real people, not actors." data-sw="Watu halisi, sio waigizaji.">Real people, not actors.</span></span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900/80 backdrop-blur-sm border-t border-slate-800 py-12 px-4">
+        <div class="container mx-auto max-w-6xl">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="paysee-logo text-2xl">PaySee</div>
+                    <p class="text-slate-400 mt-2" data-en="Transforming screen time into earnings across East Africa" data-sw="Kubadilisha muda wa skrini kuwa mapato kote Afrika Mashariki">Transforming screen time into earnings across East Africa</p>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-slate-400 hover:text-emerald-400 transition text-2xl">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="#" class="text-slate-400 hover:text-emerald-400 transition text-2xl">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="text-slate-400 hover:text-emerald-400 transition text-2xl">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="#" class="text-slate-400 hover:text-emerald-400 transition text-2xl">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="border-t border-slate-800 mt-8 pt-8 text-center text-slate-400">
+                <p data-en="© 2024 PaySee. Launching in Tanzania, South Sudan & Uganda." data-sw="© 2024 PaySee. Inazinduliwa Tanzania, Sudan Kusini & Uganda.">© 2024 PaySee. Launching in Tanzania, South Sudan & Uganda.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Language Switcher ---
+            const langEnBtn = document.getElementById('lang-en');
+            const langSwBtn = document.getElementById('lang-sw');
+            
+            function setLanguage(lang) {
+                const elements = document.querySelectorAll('[data-en], [data-sw], [data-lang]');
+                elements.forEach(element => {
+                    if (element.hasAttribute('data-en')) {
+                        // For elements with data-en and data-sw attributes
+                        if (lang === 'en') {
+                            element.innerHTML = element.getAttribute('data-en');
+                        } else {
+                            element.innerHTML = element.getAttribute('data-sw');
+                        }
+                    } else if (element.hasAttribute('data-lang')) {
+                        // For elements with data-lang attribute
+                        if (element.getAttribute('data-lang') === lang) {
+                            element.classList.remove('hidden');
+                        } else {
+                            element.classList.add('hidden');
+                        }
+                    }
+                });
+                
+                // Update button styles
+                if (lang === 'en') {
+                    langEnBtn.classList.add('text-emerald-400');
+                    langSwBtn.classList.remove('text-emerald-400');
+                    langSwBtn.classList.add('text-slate-400');
+                } else {
+                    langSwBtn.classList.add('text-emerald-400');
+                    langEnBtn.classList.remove('text-emerald-400');
+                    langEnBtn.classList.add('text-slate-400');
+                }
+            }
+            
+            langEnBtn.addEventListener('click', function() {
+                setLanguage('en');
+            });
+            
+            langSwBtn.addEventListener('click', function() {
+                setLanguage('sw');
+            });
+            
+            // Set initial language to English
+            setLanguage('en');
+            
+            // --- Tabbed Interface ---
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+
+            tabButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const targetId = btn.dataset.tabTarget;
+                    
+                    tabButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    tabPanels.forEach(panel => {
+                        if ('#' + panel.id === targetId) {
+                            panel.classList.add('active');
+                        } else {
+                            panel.classList.remove('active');
+                        }
+                    });
+                });
+            });
+            
+            // --- Fade-in animation on scroll ---
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            fadeElements.forEach(el => {
+                fadeInObserver.observe(el);
+            });
+            
+            // --- Glowing Card Effect ---
+            document.querySelectorAll('.glowing-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    card.style.setProperty('--x', `${x}px`);
+                    card.style.setProperty('--y', `${y}px`);
+                });
+            });
+            
+            // --- Add some interactive elements ---
+            const cards = document.querySelectorAll('.card-hover');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
